@@ -26,6 +26,8 @@ work is the point, not the credentials.
 | 04 | Windows firewalling & RustDesk remote access | Windows admin | Rules verified persisted | [portfolio/04](portfolio/04-windows-firewall-remote-access.md) |
 | 05 | Arcade scoreboard | Python / APIs / tests | Code + tests in repo | [portfolio/05](portfolio/05-arcade-scoreboard.md) · [code](projects/arcade-scoreboard/) |
 | 06 | AI-assisted operations workflow | Automation / process | Used across all of the above | [portfolio/06](portfolio/06-ai-assisted-workflow.md) |
+| 07 | Windows 7 app-compatibility work | Windows / troubleshooting | Discord, Minecraft Bedrock & Education, Wallpaper Engine, modern Steam, Spotify, and CurseForge all running on Windows 7 — done solo, no AI | [portfolio/07](portfolio/07-windows-7-compatibility.md) |
+| 08 | Home projects: family LAN party & PC building | Home networking / hardware | LAN party set up by me; PC build + RAM fault isolation | [portfolio/08](portfolio/08-home-projects.md) |
 
 *More entries will land here as projects are completed —
 past, current, and future.*

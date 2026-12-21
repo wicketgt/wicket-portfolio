@@ -26,7 +26,20 @@ to the Cisco ASA (inside / DMZ / outside tags).
   and a wrong-window typing error (re-ran after focusing the
   correct console) — both logged, neither caused a change.
 
+## Proxmox cluster building (Nov 2026)
+- Mapped which cluster node names were already taken and
+  which were free, and planned the next nodes to add.
+- Joined additional Proxmox nodes into the existing
+  multi-node cluster (cluster-join workflow end to end:
+  join information, credentials entered on the joining
+  node, link resolved by node hostname).
+- Verified in the cluster dashboard afterwards: the full
+  node set online with VMs/LXCs reporting normally.
+  (Node names, addresses, fingerprints, and join secrets
+  from those posts are omitted here on purpose.)
+
 ## Skills evidenced
-Proxmox VE · LXC containers · bridges & VLAN tagging · 802.1Q
+Proxmox VE clustering · node joins · LXC containers ·
+bridges & VLAN tagging · 802.1Q
 trunking to a physical firewall · persistent container
 networking · reboot-persistence verification · nmap/TLS checks
