@@ -56,3 +56,8 @@ projects/     the code & docs themselves
   arcade-scoreboard/ scoreboard client/server + tests
 docs/ADD-WORK.md     template + checklist for adding entries
 ```
+
+## Credits
+Thanks to Ethan ([@EthanTheMan124](https://github.com/EthanTheMan124))
+for helping with the classroom game servers — see his
+portfolio: [Ethan-s-Work-2026-2027](https://github.com/EthanTheMan124/Ethan-s-Work-2026-2027).

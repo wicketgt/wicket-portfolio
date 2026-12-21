@@ -32,3 +32,9 @@ Code/docs: [`projects/game-servers/`](../projects/game-servers/)
 systemd · Docker/Compose · PaperMC/srcds/Halo/Luanti server
 admin · SSH key management · change logging & rollback ·
 end-user documentation
+
+## Credits
+Big thanks to **Ethan** ([@EthanTheMan124](https://github.com/EthanTheMan124))
+for helping with the classroom game servers. His own
+portfolio of school-year work with Muse is at
+[Ethan-s-Work-2026-2027](https://github.com/EthanTheMan124/Ethan-s-Work-2026-2027).
