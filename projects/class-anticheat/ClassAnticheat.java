@@ -17,9 +17,15 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.BanList;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
+
+import java.util.Calendar;
+import java.util.Date;
 
 import java.io.File;
 import java.io.FileWriter;
@@ -44,6 +50,9 @@ public class ClassAnticheat extends JavaPlugin implements Listener {
     private final Map<UUID, Deque<Long>> hits = new ConcurrentHashMap<>();
     private final Map<UUID, Integer> hitTickTargets = new ConcurrentHashMap<>();
     private final Map<UUID, Integer> hitTick = new ConcurrentHashMap<>();
+    private final Map<UUID, Integer> lastFlyAlert = new ConcurrentHashMap<>();
+    private final Map<UUID, Integer> flyKickCount = new ConcurrentHashMap<>();
+    private int flyKickVl, flyBanKicks, flyBanDays;
 
     private boolean checkFly, checkSpeed, checkReach, checkAura, checkFastBreak, checkVehicle;
     private double speedMax, speedStrong, flyVy;
@@ -81,6 +90,10 @@ public class ClassAnticheat extends JavaPlugin implements Listener {
         reachStrong = getConfig().getDouble("thresholds.reach-strong", 4.2);
         breakPerSec = getConfig().getInt("thresholds.breaks-per-second", 40);
         auraPerSec = getConfig().getInt("thresholds.hits-per-second", 25);
+        flyKickVl = getConfig().getInt("thresholds.fly-kick-vl", 10);
+        flyBanKicks = getConfig().getInt("thresholds.fly-ban-kicks", 3);
+        flyBanDays = getConfig().getInt("thresholds.fly-ban-days", 7);
+        loadFlyKicks();
     }
 
     private boolean exempt(Player p) {
@@ -94,7 +107,7 @@ public class ClassAnticheat extends JavaPlugin implements Listener {
         return g != null && Bukkit.getCurrentTick() < g;
     }
 
-    private void flag(Player p, String check, String evidence, int points) {
+    private int flag(Player p, String check, String evidence, int points) {
         String key = p.getUniqueId() + ":" + check;
         int total = vl.merge(key, points, Integer::sum);
         String msg = String.format("[ClassAC] %s VL+%d (total %d) %s @ %s",
@@ -110,6 +123,48 @@ public class ClassAnticheat extends JavaPlugin implements Listener {
                 w.println(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date()) + " " + msg);
             }
         } catch (Exception ignored) {}
+        return total;
+    }
+
+    private void loadFlyKicks() {
+        flyKickCount.clear();
+        File f = new File(getDataFolder(), "fly-kicks.yml");
+        if (!f.exists()) return;
+        try {
+            YamlConfiguration y = YamlConfiguration.loadConfiguration(f);
+            if (y.getConfigurationSection("kicks") != null)
+                for (String k : y.getConfigurationSection("kicks").getKeys(false))
+                    flyKickCount.put(UUID.fromString(k), y.getInt("kicks." + k));
+        } catch (Exception e) {
+            getLogger().warning("Could not load fly-kicks.yml: " + e.getMessage());
+        }
+    }
+
+    private void saveFlyKicks() {
+        try {
+            YamlConfiguration y = new YamlConfiguration();
+            flyKickCount.forEach((u, c) -> y.set("kicks." + u, c));
+            y.save(new File(getDataFolder(), "fly-kicks.yml"));
+        } catch (Exception e) {
+            getLogger().warning("Could not save fly-kicks.yml: " + e.getMessage());
+        }
+    }
+
+    private void enforceFly(Player p, int flyVl) {
+        int kicks = flyKickCount.merge(p.getUniqueId(), 1, Integer::sum);
+        saveFlyKicks();
+        if (kicks >= flyBanKicks) {
+            Calendar cal = Calendar.getInstance();
+            cal.add(Calendar.DAY_OF_YEAR, flyBanDays);
+            Date expiry = flyBanDays > 0 ? cal.getTime() : null;
+            Bukkit.getBanList(BanList.Type.NAME).addBan(p.getName(),
+                    "Flying in survival mode (CTC AntiCheat, offense " + kicks + ")", expiry, "ClassAnticheat");
+            getLogger().warning("[ClassAC] BANNED " + p.getName() + " for flying in survival (kick #" + kicks + ")");
+            p.kickPlayer("§c§lBANNED §7- Flying in survival mode (CTC AntiCheat)\n§fOffense #" + kicks + " · name ban " + flyBanDays + " days");
+        } else {
+            getLogger().warning("[ClassAC] KICKED " + p.getName() + " for flying in survival (kick #" + kicks + "/" + flyBanKicks + ")");
+            p.kickPlayer("§c§lKICKED §7- Flying in survival mode (CTC AntiCheat)\n§fOffense #" + kicks + " of " + flyBanKicks + " before a ban. Stop flying!");
+        }
     }
 
     private static String fmtLoc(Location l) {
@@ -147,9 +202,22 @@ public class ClassAnticheat extends JavaPlugin implements Listener {
                 boolean climbable = feet == Material.LADDER || feet == Material.VINE
                         || feet == Material.WATER || feet == Material.LAVA;
                 boolean onGround = p.isOnGround();
-                if (!onGround && !climbable) {
+                boolean elytraOrLevitation = p.isGliding()
+                        || p.hasPotionEffect(PotionEffectType.LEVITATION);
+                if (!onGround && !climbable && !elytraOrLevitation) {
                     int air = airborne.merge(id, 1, Integer::sum);
-                    if (vy > flyVy && air >= 3) flag(p, "fly", String.format("vy=%.2f air=%d", vy, air), 3);
+                    if (vy > flyVy && air >= 3) {
+                        int nowTick = Bukkit.getCurrentTick();
+                        int last = lastFlyAlert.getOrDefault(id, -1000);
+                        if (nowTick - last >= 20) {
+                            lastFlyAlert.put(id, nowTick);
+                            int total = flag(p, "fly", String.format("vy=%.2f air=%d mode=%s", vy, air, p.getGameMode()), 3);
+                            if (total >= flyKickVl) {
+                                vl.remove(id + ":fly");
+                                enforceFly(p, total);
+                            }
+                        }
+                    }
                     else if (air > 40 && Math.abs(vy) < 0.05 && horizPerTick > 0.05)
                         flag(p, "hover", String.format("air=%d vy=%.3f", air, vy), 2);
                 } else {
@@ -187,7 +255,7 @@ public class ClassAnticheat extends JavaPlugin implements Listener {
     public void onQuit(PlayerQuitEvent e) {
         UUID id = e.getPlayer().getUniqueId();
         lastLoc.remove(id); lastTick.remove(id); graceUntil.remove(id);
-        airborne.remove(id); breaks.remove(id); hits.remove(id);
+        airborne.remove(id); breaks.remove(id); hits.remove(id); lastFlyAlert.remove(id);
         hitTickTargets.remove(id); hitTick.remove(id);
     }
 

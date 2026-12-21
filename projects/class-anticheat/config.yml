@@ -15,3 +15,8 @@ thresholds:
   reach-strong: 4.2
   breaks-per-second: 40
   hits-per-second: 25
+  # Fly enforcement (survival/adventure only; creative/spectator/elytra/levitation exempt):
+  # accumulate fly VL -> kick; after fly-ban-kicks kicks -> name ban for fly-ban-days
+  fly-kick-vl: 10
+  fly-ban-kicks: 3
+  fly-ban-days: 7
