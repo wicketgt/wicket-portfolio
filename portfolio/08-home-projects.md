@@ -45,12 +45,13 @@
   ~41 Mbps up measured — the measured baseline for the home
   network above (LAN party, router swap).
 
-## RetroPie mini (class project)
-- Helped work on a **RetroPie mini** retro-gaming setup
-  as a **class project** — the mini counterpart to the
-  full class retro machine (ES-DE/RetroArch stack)
-  documented in Ethan's portfolio, which I credited in
-  entry 03.
+## RetroPie machines (class projects)
+- Helped work on the regular **class iMac RetroPie**
+  machine (Arch + ES-DE/RetroArch/Dolphin stack) — the
+  one documented in Ethan's portfolio (`retropie/`
+  entry), which I credited in entry 03.
+- Also helped work on a **RetroPie mini** as a class
+  project. Ethan hasn't added the mini to his repo yet.
 
 ## Skills evidenced
 Home-network setup for multiplayer gaming · PC assembly ·
