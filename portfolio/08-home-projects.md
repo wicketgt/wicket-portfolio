@@ -33,13 +33,6 @@
   (photo-documented at the desk). Practical home-network
   hardware triage: swap the gateway, verify, move on.
 
-## Windows install on a Mac Mini (Dec 2026)
-- Installed Windows on a Mac Mini, documented on video
-  ("my mind is actually blown right now" — installer screen
-  on the Mac). Cross-platform install work: getting a
-  non-Microsoft OS prompt/driver flow running on Apple
-  hardware.
-
 ## Home connection check (Dec 2026)
 - Ran and posted a home speed test: ~886 Mbps down /
   ~41 Mbps up measured — the measured baseline for the home
@@ -67,6 +60,5 @@
 Home-network setup for multiplayer gaming · PC assembly ·
 component-level fault isolation (RAM swapping) · documenting
 build state with photos · Arch Linux installation ·
-home gateway/router hardware swaps · cross-platform OS
-installation (Windows on Apple hardware) · connection
+home gateway/router hardware swaps · connection
 measurement/verification
