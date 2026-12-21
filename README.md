@@ -1,78 +1,53 @@
-﻿# Classroom Game Servers
+﻿# wicketgt — Classroom Systems & Networking Portfolio
 
-A classroom game-server stack I set up and administer on a spare
-Arch Linux PC, built with the help of Muse (AI pair-programming):
-an AI assistant drove the terminal/SSH, screenshots, and scripting
-while I made the decisions, supplied credentials per-session, and
-verified everything live on the machine.
+I'm a student building and administering real systems in my
+classroom — firewalls, virtualization, game servers, and the
+automation around them — working hands-on with **Muse**
+(AI assistant) as a pair-programming/operations partner: it
+drives terminals, GUIs, and scripts while I direct, approve
+changes, and verify results on the machines themselves.
 
-> **Public-copy note:** IP addresses, usernames, passwords, session
-> IDs, and SSH key details have been redacted from this public copy.
-> The live server is on a classroom LAN only and is not reachable
-> from the internet. Admin scripts here prompt for credentials —
-> no secrets are stored in this repo.
+This repo is my living portfolio. New work gets added over
+time — see [`docs/ADD-WORK.md`](docs/ADD-WORK.md) for how
+entries are structured. Anything that would grant access to a
+live system (addresses, usernames, passwords, session IDs,
+raw configs, keys) is redacted from this public copy — the
+work is the point, not the credentials.
 
-## What's running
-- **Minecraft (Paper 1.16.5)** — survival server on Java 11,
-  `paper.service` under systemd (2G–6G heap), plus a SkinsRestorer plugin
-- **Garry's Mod** — `srcds` sandbox server (gm_construct), systemd service
-- **Halo CE** — Custom Edition server in Docker (Wine-based image)
-- **Luanti / VoxeLibre** — Docker Compose server, autostart on boot
-- **Join-guide web page** — lightweight HTTP server on the LAN
-  (`game-servers-join-guide.md` / `.html`) so classmates can look up
-  how to connect
+## Projects
 
-All four game services autostart and were live-verified; ports and
-versions are documented in the join guide (addresses redacted here).
+| # | Project | Area | Status | Entry |
+|---|---|---|---|---|
+| 01 | Cisco ASA firewall + DMZ web server (ForgeRange Tier 2/3) | Networking / security | Tier 2: 9/9 tasks · Tier 3 web tasks done | [portfolio/01](portfolio/01-networking-cisco-asa.md) |
+| 02 | Proxmox VE host + LXC DMZ server | Virtualization | Live in the firewall labs | [portfolio/02](portfolio/02-proxmox-virtualization.md) |
+| 03 | Classroom game-server stack | Linux / Docker / systemd | Live, autostarting | [portfolio/03](portfolio/03-game-servers.md) · [code & docs](projects/game-servers/) |
+| 04 | Windows firewalling & RustDesk remote access | Windows admin | Rules verified persisted | [portfolio/04](portfolio/04-windows-firewall-remote-access.md) |
+| 05 | Arcade scoreboard | Python / APIs / tests | Code + tests in repo | [portfolio/05](portfolio/05-arcade-scoreboard.md) · [code](projects/arcade-scoreboard/) |
+| 06 | AI-assisted operations workflow | Automation / process | Used across all of the above | [portfolio/06](portfolio/06-ai-assisted-workflow.md) |
 
-## Highlights / skills demonstrated
-- **Classroom network labs (see `PORTFOLIO.md`):** Cisco ASA
-  firewall policy (zones, NAT, ACLs, packet-tracer verification),
-  a Proxmox VE host running the DMZ web server as an LXC
-  container over VLAN trunks, Apache HTTPS + hardening, and
-  scoped Windows Firewall rules — all logged with before/after
-  config backups
-- **Linux server administration (Arch):** systemd services
-  (enabled, restart policies, `SuccessExitStatus` fix for graceful
-  stops), sleep/suspend hard-disabled for a classroom server,
-  file-permission hygiene (`700`/`600` on `~/.ssh`)
-- **Containers:** Docker for Halo CE and Luanti; diagnosed and
-  rolled back a Docker `internal: true` networking experiment that
-  broke host port publishing
-- **Game server configs:** PaperMC tuning, GMod `server.cfg`
-  sandbox setup, Halo CE 1.0.10 dedicated server, Luanti world/config
-- **Automation/Scripting:** a PowerShell + Posh-SSH helper
-  (`ssh-server.ps1`) for password-based remote administration from
-  Windows, and Python HTTP tooling (see `arcade-scoreboard/`)
-- **Arcade scoreboard** (`arcade-scoreboard/`): a Python cabinet
-  client + score server with token-authenticated sync, a web UI,
-  and a test suite — built for an arcade cabinet setup
-- **SSH key auth done right:** migrated from password login to
-  per-device ed25519 keys after a fail2ban-style lockout
-  (3 failed logins = locked account) — learned it live, then
-  verified key-only (`BatchMode`) access before re-locking
-  password auth. Keys/passwords are never committed.
-- **Change discipline:** read-only verification first, backups
-  before changes, and an append-only admin log
-  (date / what / why / files / backup / undo steps) — see
-  `AI-HANDOFF.md` and `LIVE-SNAPSHOT-2026-12-21.md`
+*More entries will land here as projects are completed —
+past, current, and future.*
 
-## Contents
-- `PORTFOLIO.md` — resume-style summary of classroom work:
-  Cisco ASA firewall labs, Proxmox VE, game servers, Windows
-  firewalling/RustDesk, and the arcade scoreboard (redacted)
-- `game-servers-join-guide.md` / `.html` — class join guide
-  (public copy: addresses/passwords redacted)
-- `LIVE-SNAPSHOT-2026-12-21.md` — live-verified state snapshot
-- `AI-HANDOFF.md` — operating rules for an AI assistant on the server PC
-- `ssh-server.ps1` — Posh-SSH remote-admin helper (prompts; stores nothing)
-- `arcade-scoreboard/` — arcade scoreboard client/server + tests
+## Skills snapshot
+- **Networking/security:** Cisco ASA zones/NAT/ACLs, packet-tracer
+  verification, DMZ design, management-plane restriction,
+  scoped Windows Firewall rules, nmap/TLS verification
+- **Virtualization:** Proxmox VE, LXC containers, bridges/VLAN
+  trunks, persistent container networking
+- **Systems:** Arch & Ubuntu Linux, systemd, Docker/Compose,
+  Apache hardening, game-server administration (Paper/srcds/
+  Halo/Luanti), SSH key-based access
+- **Software:** Python (HTTP client/server, parsers, tests),
+  PowerShell automation (Posh-SSH, GUI driving), shell installers
+- **Process:** read-only-first changes, backups + rollback,
+  append-only admin logs, secret redaction, honest correction
+  of stale notes
 
-## Working with an AI assistant (the Muse part)
-The workflow used through this project: the AI takes screenshots,
-reads terminal output, runs read-only checks over SSH, and proposes
-changes; the human approves anything destructive, supplies
-credentials only for the session, and confirms results on the
-machine. Failures (port conflicts, an account lockout, a broken
-Docker network) were diagnosed from logs and rolled back with
-backups — see the snapshot and handoff notes.
+## Repo layout
+```
+portfolio/    numbered write-ups (one per project/area)
+projects/     the code & docs themselves
+  game-servers/      join guide, snapshot, handoff, SSH helper
+  arcade-scoreboard/ scoreboard client/server + tests
+docs/ADD-WORK.md     template + checklist for adding entries
+```
