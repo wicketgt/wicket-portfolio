@@ -26,6 +26,12 @@ All four game services autostart and were live-verified; ports and
 versions are documented in the join guide (addresses redacted here).
 
 ## Highlights / skills demonstrated
+- **Classroom network labs (see `PORTFOLIO.md`):** Cisco ASA
+  firewall policy (zones, NAT, ACLs, packet-tracer verification),
+  a Proxmox VE host running the DMZ web server as an LXC
+  container over VLAN trunks, Apache HTTPS + hardening, and
+  scoped Windows Firewall rules — all logged with before/after
+  config backups
 - **Linux server administration (Arch):** systemd services
   (enabled, restart policies, `SuccessExitStatus` fix for graceful
   stops), sleep/suspend hard-disabled for a classroom server,
@@ -52,6 +58,9 @@ versions are documented in the join guide (addresses redacted here).
   `AI-HANDOFF.md` and `LIVE-SNAPSHOT-2026-12-21.md`
 
 ## Contents
+- `PORTFOLIO.md` — resume-style summary of classroom work:
+  Cisco ASA firewall labs, Proxmox VE, game servers, Windows
+  firewalling/RustDesk, and the arcade scoreboard (redacted)
 - `game-servers-join-guide.md` / `.html` — class join guide
   (public copy: addresses/passwords redacted)
 - `LIVE-SNAPSHOT-2026-12-21.md` — live-verified state snapshot
