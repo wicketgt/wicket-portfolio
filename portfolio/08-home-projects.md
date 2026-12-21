@@ -52,6 +52,10 @@
   entry), which I credited in entry 03.
 - Also helped work on a **RetroPie mini** as a class
   project. Ethan hasn't added the mini to his repo yet.
+  The mini is **built into an arcade cabinet** made in
+  cabinet-making class; it's still with that class for
+  now — once it's back, I'll SSH in and document/scan
+  the finished build here.
 
 ## Skills evidenced
 Home-network setup for multiplayer gaming · PC assembly ·
