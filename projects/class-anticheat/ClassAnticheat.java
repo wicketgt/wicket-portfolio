@@ -265,6 +265,8 @@ public class ClassAnticheat extends JavaPlugin implements Listener {
         Player p = (Player) e.getDamager();
         if (exempt(p) || inGrace(p)) return;
         Entity target = e.getEntity();
+        // players-only: hitting animals/mobs never flags reach/aura
+        if (!(target instanceof Player)) return;
         if (checkReach) {
             double d = p.getEyeLocation().distance(target.getLocation());
             if (d > reachStrong) flag(p, "reach-strong", String.format("dist=%.2f to %s", d, target.getType()), 5);
