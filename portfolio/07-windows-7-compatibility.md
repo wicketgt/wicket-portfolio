@@ -17,8 +17,6 @@ that officially require Windows 10 or 11.
 - **A modern version of Steam** (current store/library client)
 - **Spotify**
 - **CurseForge**
-- **Legacy Launcher** — pictured installing the Minecraft
-  1.16.5 release on the Windows 7 machine (Dec 2026)
 
 The Discord post documenting this (Oct 2026) shows the Win7
 desktop with the About Windows dialog (7 Ultimate, SP1),
