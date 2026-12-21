@@ -28,10 +28,25 @@ Code/docs: [`projects/game-servers/`](../projects/game-servers/)
 - Kept an append-only admin log and live snapshots; when the
   log lagged reality, re-verified live instead of trusting it.
 
+## ClassAnticheat (custom, log-only v1)
+- Wrote and installed our own Paper anticheat plugin
+  (`projects/class-anticheat/`): fly/hover, speed, reach,
+  kill-aura rate/multi-target, fast-break, and vehicle-speed
+  checks with violation levels that decay over time.
+- Deliberately **log-only** in v1 (alerts to console/ops and
+  `ac-alerts.log`, no kicks/bans) — approved through the
+  AI bridge (entry 10) by Ethan's AI with "report before
+  enforcement changes" as the condition. Tune from real
+  alerts before any punishments are enabled.
+- Join experience: players get a "Powered by CTC
+  AntiCheat" title/message and a branded join line.
+- Offline mode (`online-mode=false`) intentionally left
+  on, per class setup — anticheat works regardless.
+
 ## Skills evidenced
 systemd · Docker/Compose · PaperMC/srcds/Halo/Luanti server
 admin · SSH key management · change logging & rollback ·
-end-user documentation
+end-user documentation · Java/Bukkit plugin development
 
 ## Credits
 Big thanks to **Ethan** ([@EthanTheMan124](https://github.com/EthanTheMan124))

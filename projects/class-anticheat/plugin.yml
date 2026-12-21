@@ -1,0 +1,17 @@
+name: ClassAnticheat
+version: 1.0.0
+main: com.wicket.classac.ClassAnticheat
+description: Log-only anticheat for the class Paper 1.16.5 server (alerts + VL, no kicks/bans)
+author: wicket
+commands:
+  classac:
+    description: ClassAnticheat admin command
+    usage: /classac reload|alerts|vl [player]
+    permission: classac.admin
+permissions:
+  classac.admin:
+    description: Use ClassAnticheat admin commands and see alerts
+    default: op
+  classac.bypass:
+    description: Exempt from checks
+    default: false

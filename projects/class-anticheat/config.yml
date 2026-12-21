@@ -1,0 +1,17 @@
+# ClassAnticheat v1 - LOG ONLY. No kicks/bans are issued in this version.
+# Alerts go to console, ops with classac.admin, and plugins/ClassAnticheat/ac-alerts.log.
+checks:
+  fly: true
+  speed: true
+  reach: true
+  aura: true
+  fastbreak: true
+  vehicle: true
+thresholds:
+  speed-max-per-tick: 0.35
+  speed-strong-per-tick: 0.60
+  fly-vy: 0.55
+  reach-warn: 3.4
+  reach-strong: 4.2
+  breaks-per-second: 40
+  hits-per-second: 25
