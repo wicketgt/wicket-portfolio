@@ -1,5 +1,7 @@
 ﻿# wicketgt — Classroom Systems & Networking Portfolio
 
+**Computer Networking and Security student at CTC**
+
 I'm a student building and administering real systems in my
 classroom — firewalls, virtualization, game servers, and the
 automation around them — working hands-on with **Muse**
