@@ -57,6 +57,12 @@
   now — once it's back, I'll SSH in and document/scan
   the finished build here.
 
+## PS4 console work
+- My PS4 is on PS Plus with **updates disabled** while
+  waiting on the 14.05 jailbreak (Dec 2026) — keeping the
+  firmware pinned on purpose instead of auto-updating
+  past it. Camo controller + TV setup photo-documented.
+
 ## Skills evidenced
 Home-network setup for multiplayer gaming · PC assembly ·
 component-level fault isolation (RAM swapping) · documenting
