@@ -28,6 +28,7 @@ work is the point, not the credentials.
 | 06 | AI-assisted operations workflow | Automation / process | Used across all of the above | [portfolio/06](portfolio/06-ai-assisted-workflow.md) |
 | 07 | Windows 7 app-compatibility work | Windows / troubleshooting | Discord, Minecraft Bedrock & Education, Wallpaper Engine, modern Steam, Spotify, and CurseForge all running on Windows 7 — done solo, no AI | [portfolio/07](portfolio/07-windows-7-compatibility.md) |
 | 08 | Home projects: family LAN party & PC building | Home networking / hardware | LAN party set up by me; PC build + RAM fault isolation | [portfolio/08](portfolio/08-home-projects.md) |
+| 09 | Acer Chromebook converted to Arch Linux | Hardware / Linux | ChromeOS→Arch conversion, tablet-mode support restored in Arch | [portfolio/09](portfolio/09-chromebook-arch-linux.md) |
 
 *More entries will land here as projects are completed —
 past, current, and future.*
