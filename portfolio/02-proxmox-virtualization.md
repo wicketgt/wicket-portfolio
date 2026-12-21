@@ -37,6 +37,10 @@ to the Cisco ASA (inside / DMZ / outside tags).
   node set online with VMs/LXCs reporting normally.
   (Node names, addresses, fingerprints, and join secrets
   from those posts are omitted here on purpose.)
+- Also planned the next expansion batch in a pinned post:
+  which numbers/names are taken vs. free, and where the
+  next nodes' numbering starts — documented before
+  building, not invented on the fly.
 
 ## Skills evidenced
 Proxmox VE clustering · node joins · LXC containers ·

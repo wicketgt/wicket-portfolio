@@ -30,6 +30,14 @@ per-session, and verified results on the real machines.
   out wrong (unticked tasks, stale snapshots superseded by
   live checks).
 
+## Community/server admin work
+- Founded and run the **Networking n Security** Discord
+  server (rules post and role setup from Jul 2025,
+  "ping for help" support inbox, mod-team channel) — the
+  same community where most of the project posts in this
+  portfolio were documented day to day.
+
 ## Skills evidenced
 AI-assisted operations · terminal/GUI automation · verification
-discipline · documentation · secret hygiene · rollback thinking
+discipline · documentation · secret hygiene · rollback thinking ·
+community server administration/moderation

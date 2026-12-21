@@ -19,7 +19,36 @@
   problem"), then worked out the DDR4 sourcing question for
   the classroom machines.
 
+## Arch Linux install (Nov 2026)
+- Installed Arch Linux and posted the result the same night
+  ("did this in under a hour"), then a follow-up the next
+  day ("the arch install is coming together!!!!!") with a
+  photo of the finished multi-monitor desk setup. This is
+  the same Arch family as the classroom game server
+  (entry 03), installed from scratch at home.
+
+## Home router swap (Nov 2026)
+- Retired the home **Nighthawk** router and brought back a
+  **Netgear C7000v2** cable router/modem instead
+  (photo-documented at the desk). Practical home-network
+  hardware triage: swap the gateway, verify, move on.
+
+## Windows install on a Mac Mini (Dec 2026)
+- Installed Windows on a Mac Mini, documented on video
+  ("my mind is actually blown right now" — installer screen
+  on the Mac). Cross-platform install work: getting a
+  non-Microsoft OS prompt/driver flow running on Apple
+  hardware.
+
+## Home connection check (Dec 2026)
+- Ran and posted a home speed test: ~886 Mbps down /
+  ~41 Mbps up measured — the measured baseline for the home
+  network above (LAN party, router swap).
+
 ## Skills evidenced
 Home-network setup for multiplayer gaming · PC assembly ·
 component-level fault isolation (RAM swapping) · documenting
-build state with photos
+build state with photos · Arch Linux installation ·
+home gateway/router hardware swaps · cross-platform OS
+installation (Windows on Apple hardware) · connection
+measurement/verification
