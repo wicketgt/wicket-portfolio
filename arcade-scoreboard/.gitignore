@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+# runtime data / secrets - never commit
+*.db
+*.db-wal
+*.db-shm
+cabinet/config.json
+server.env
+.env
+*.bak-*

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arcade Scoreboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>🕹️ ARCADE SCOREBOARD</h1>
+    <p id="status">Loading scores…</p>
+  </div>
+  <input id="search" type="search" placeholder="Search player / game…" autocomplete="off">
+</header>
+
+<nav>
+  <button data-view="board" class="active">Leaderboard</button>
+  <button data-view="recent">Recent scores</button>
+  <button data-view="players">Players</button>
+</nav>
+
+<section id="games" aria-label="Games"></section>
+<main id="results"></main>
+<footer>Scores sync from the cabinet. No account needed — find yourself by your initials.</footer>
+<details id="admin">
+  <summary>Admin</summary>
+  <label>Admin token <input id="admin-token" type="password" autocomplete="off"
+         placeholder="ADMIN_TOKEN from the server"></label>
+  <p>With a token entered, Delete buttons appear on scores (e.g. a mistake entered on the cabinet).
+     The token stays only in this browser tab.</p>
+</details>
+<script src="app.js"></script>
+</body>
+</html>

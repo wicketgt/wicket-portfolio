@@ -1,0 +1,31 @@
+# Secrets / local access — never commit
+.ssh/
+id_ed25519*
+id_rsa*
+*.pem
+*.key
+*password*
+rcon-password.txt
+server.properties
+ops.json
+whitelist.json
+usercache.json
+*.env
+!*.env.example
+!config.example.json
+
+# Minecraft server binaries / worlds (backed up elsewhere)
+minecraft-server/
+minecraft-server-win7.zip
+*.jar
+world/
+world_nether/
+world_the_end/
+logs/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
+*.pyc

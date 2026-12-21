@@ -1,0 +1,14 @@
+[Unit]
+Description=Arcade Scoreboard cabinet sync + save-file watcher
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/arcade-scoreboard/cabinet
+ExecStart=/usr/bin/python3 %h/arcade-scoreboard/cabinet/sync_client.py --config %h/arcade-scoreboard/cabinet/config.json
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

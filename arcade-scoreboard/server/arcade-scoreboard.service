@@ -1,0 +1,14 @@
+[Unit]
+Description=Arcade Scoreboard server (cabinet scores + web leaderboard)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/arcade-scoreboard-server
+EnvironmentFile=-%h/.config/arcade-scoreboard/server.env
+ExecStart=/usr/bin/python3 %h/arcade-scoreboard-server/score_server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

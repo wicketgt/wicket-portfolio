@@ -1,0 +1,23 @@
+<!--
+  Manual ES-DE integration (install-cabinet.sh does this for you).
+  1. Merge the <system> block below into ~/ES-DE/custom_systems/es_systems.xml
+     (a native ES-DE install; RetroDECK/Flatpak users: use that install's
+      ES-DE/custom_systems/ folder instead - see README).
+  2. Create an executable dummy ROM that launches the cabinet UI, e.g.
+     ~/ROMs/scoreboard/Scoreboard.sh :
+         #!/bin/sh
+         exec python3 /home/YOURUSER/arcade-scoreboard/cabinet/arcade_ui.py
+             (with the config flag pointing at
+              /home/YOURUSER/arcade-scoreboard/cabinet/config.json)
+     chmod +x Scoreboard.sh
+  3. In ES-DE, refresh the game list (F5) / restart ES-DE. A "Scoreboard"
+     system appears like any other system.
+-->
+<system>
+    <name>scoreboard</name>
+    <fullname>Scoreboard</fullname>
+    <path>%ROMPATH%/scoreboard</path>
+    <extension>.sh .SH</extension>
+    <command label="Scoreboard">%EMULATOR_OS-SHELL% "%ROM%"</command>
+    <platform>arcade</platform>
+</system>

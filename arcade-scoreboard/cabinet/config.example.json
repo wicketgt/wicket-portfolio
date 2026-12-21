@@ -1,0 +1,68 @@
+{
+  "cabinet_id": "cabinet-01",
+  "server_url": "http://<scoreboard-server-ip>:8765",
+  "api_token": "CHANGE_ME_to_match_server_CABINET_TOKEN",
+  "database": "scores_local.db",
+  "sync_interval_seconds": 15,
+  "import_scan_seconds": 30,
+  "initials_slots": 3,
+  "board_limit": 10,
+  "display": {
+    "width": 1280,
+    "height": 720,
+    "fullscreen": true
+  },
+  "input": {
+    "confirm_button": 0,
+    "back_button": 1,
+    "alt_button": 2,
+    "start_button": 9,
+    "keyboard": true
+  },
+  "sound": true,
+  "lower_is_better_games": [],
+  "attract": {
+    "idle_seconds": 45,
+    "cycle_game_seconds": 6
+  },
+  "rom_dirs": {
+    "arcade": "~/ROMs/arcade",
+    "snes": "~/ROMs/snes",
+    "genesis": "~/ROMs/genesis"
+  },
+  "importers": [
+    {
+      "type": "encoded",
+      "encoding": "u32le",
+      "offset": 0,
+      "length": 4,
+      "game": "Example Game (put your real save path here)",
+      "system": "snes",
+      "emulator": "RetroArch",
+      "file": "~/.config/retroarch/saves/Example Game.srm",
+      "enabled": false,
+      "min_score": 1,
+      "max_score": 99999999
+    },
+    {
+      "type": "regex",
+      "pattern": "(?m)^SCORE\\s+(\\d+)",
+      "game": "Example Text Hiscore",
+      "system": "arcade",
+      "file": "~/.config/retroarch/saves/example_hiscores.txt",
+      "enabled": false
+    },
+    {
+      "type": "python",
+      "module": "parsers.example_bcd",
+      "function": "parse_file",
+      "game": "Example BCD Game",
+      "system": "arcade",
+      "emulator": "FBNeo",
+      "file": "~/.config/retroarch/saves/example.srm",
+      "enabled": false,
+      "min_score": 1,
+      "max_score": 999999
+    }
+  ]
+}

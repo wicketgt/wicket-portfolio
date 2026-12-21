@@ -1,0 +1,3 @@
+# Cabinet only. Everything else is Python stdlib (no pip needed).
+# Arch: sudo pacman -S python-pygame
+pygame>=2.5
