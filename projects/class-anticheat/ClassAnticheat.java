@@ -172,8 +172,7 @@ public class ClassAnticheat extends JavaPlugin implements Listener {
         lastLoc.put(e.getPlayer().getUniqueId(), e.getPlayer().getLocation().clone());
         Player p = e.getPlayer();
         e.setJoinMessage("§e" + p.getName() + " §7joined §8| §a§lPowered by CTC AntiCheat");
-        p.sendTitle("§a§lPowered by CTC AntiCheat",
-                "§7ClassAnticheat v1.0 · this server is monitored", 10, 70, 20);
+        p.sendActionBar("§a§lPowered by CTC AntiCheat");
         p.sendMessage("§a§l[CTC AntiCheat] §fThis server is protected by ClassAnticheat v1.0 (log-only monitoring).");
     }
 
