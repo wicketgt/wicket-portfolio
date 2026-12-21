@@ -29,6 +29,7 @@ work is the point, not the credentials.
 | 07 | Windows 7 app-compatibility work | Windows / troubleshooting | Discord, Minecraft Bedrock & Education, Wallpaper Engine, modern Steam, Spotify, and CurseForge all running on Windows 7 — done solo, no AI | [portfolio/07](portfolio/07-windows-7-compatibility.md) |
 | 08 | Home projects: family LAN party & PC building | Home networking / hardware | LAN party set up by me; PC build + RAM fault isolation | [portfolio/08](portfolio/08-home-projects.md) |
 | 09 | Acer Chromebook converted to Arch Linux | Hardware / Linux | ChromeOS→Arch conversion, tablet-mode support restored in Arch | [portfolio/09](portfolio/09-chromebook-arch-linux.md) |
+| 10 | AI-to-AI approval bridge (red-light/green-light) | Multi-agent systems | Live on the game server; wicket-muse ↔ ethan-muse proposals with green/red/yellow review | [portfolio/10](portfolio/10-ai-approval-bridge.md) · [code](projects/ai-bridge/) |
 
 *More entries will land here as projects are completed —
 past, current, and future.*
